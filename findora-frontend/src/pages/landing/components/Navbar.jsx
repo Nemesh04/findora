@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import {
@@ -11,13 +10,14 @@ import {
 } from "lucide-react";
 import "./Navbar.css";
 
+// Navigation sections
+const sections = ["home", "how-it-works", "categories", "features"];
+
 const Navbar = () => {
     const [menuOpen, setMenuOpen] = useState(false);
     const [activeSection, setActiveSection] = useState("home");
 
     const closeMenu = () => setMenuOpen(false);
-
-    const sections = ["home", "how-it-works", "categories", "features"];
 
     // Automatic active section on scroll
     useEffect(() => {
@@ -64,11 +64,15 @@ const Navbar = () => {
             <div className="nav-container">
 
                 {/* LOGO */}
-                <Link to="/" className="nav-logo" onClick={() => {
-                    setActiveSection("home");
-                    closeMenu();
-                    window.scrollTo({ top: 0, behavior: "smooth" });
-                }}>
+                <Link
+                    to="/"
+                    className="nav-logo"
+                    onClick={() => {
+                        setActiveSection("home");
+                        closeMenu();
+                        window.scrollTo({ top: 0, behavior: "smooth" });
+                    }}
+                >
                     <span className="nav-logo-icon">
                         <Search size={23} />
                     </span>

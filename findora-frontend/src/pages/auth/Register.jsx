@@ -14,7 +14,6 @@ import {
     Search,
     UserRound,
     Phone,
-    CheckCircle2,
     KeyRound
 } from "lucide-react";
 import toast from "react-hot-toast";

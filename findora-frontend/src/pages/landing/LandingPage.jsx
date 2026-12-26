@@ -16,7 +16,6 @@ import {
     Heart,
     BrainCircuit,
     CheckCircle2,
-    UserRoundSearch,
     BellRing,
     Sparkles
 } from "lucide-react";

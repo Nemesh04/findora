@@ -5,7 +5,6 @@ import {
   ShieldCheck,
   AlertCircle,
   Info,
-  Check,
   Trash2,
   Bell,
 } from "lucide-react";

@@ -6,7 +6,6 @@ import {
     Trash2,
     ShieldCheck,
     UserRound,
-    MoreHorizontal
 } from "lucide-react";
 
 const UserTable = ({

@@ -1,4 +1,3 @@
-
 import React, { useEffect, useState } from "react";
 import { User, Lock, Settings } from "lucide-react";
 import toast from "react-hot-toast";
@@ -22,7 +21,8 @@ export const getProfileImageUrl = (image) => {
         return image;
     }
 
-    const backendURL = "http://127.0.0.1:8000";
+    const apiURL = process.env.REACT_APP_API_BASE_URL || "";
+    const backendURL = apiURL.replace(/\/api\/v1\/?$/, "");
 
     return `${backendURL}${image.startsWith("/") ? "" : "/"}${image}`;
 };
@@ -54,7 +54,7 @@ const Profile = () => {
         };
 
         fetchProfile();
-    }, []);
+    }, [updateUser]);
 
     // Update profile
     const handleUpdateProfile = async (formData) => {

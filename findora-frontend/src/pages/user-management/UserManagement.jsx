@@ -5,7 +5,6 @@ import {
     Search,
     RefreshCw,
     SlidersHorizontal,
-    UserPlus,
     ChevronLeft,
     ChevronRight
 } from "lucide-react";
