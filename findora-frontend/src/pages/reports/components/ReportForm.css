@@ -1,0 +1,445 @@
+
+/* =========================================
+   REPORT FORM
+========================================= */
+
+.report-form {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    color: var(--text-primary);
+}
+
+.report-form-section {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.report-form-section h3 {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.report-form-help {
+    margin: -12px 0 0;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--text-secondary);
+}
+
+.report-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.report-form-field {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.report-form-field.full-width {
+    grid-column: 1 / -1;
+}
+
+.report-form-field label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.report-form-field input,
+.report-form-field select,
+.report-form-field textarea {
+    width: 100%;
+    min-height: 46px;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    outline: none;
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 14px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.report-form-field textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.report-form-field input::placeholder,
+.report-form-field textarea::placeholder {
+    color: var(--text-muted);
+}
+
+.report-form-field input:focus,
+.report-form-field select:focus,
+.report-form-field textarea:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.report-form-field select option {
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+}
+
+/* =========================================
+   LOCATION SECTION
+========================================= */
+
+.location-form-section {
+    padding: 22px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--bg-secondary);
+}
+
+.location-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+}
+
+.location-section-heading h3 {
+    color: var(--text-primary);
+}
+
+.location-section-heading h3 svg {
+    color: var(--accent);
+}
+
+.location-section-heading .report-form-help {
+    margin: 7px 0 0;
+}
+
+.current-location-btn {
+    min-height: 42px;
+    padding: 10px 15px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    flex-shrink: 0;
+    border: 1px solid var(--border-active);
+    border-radius: 9px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 650;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.current-location-btn:hover {
+    background: var(--primary);
+    color: #ffffff;
+}
+
+.current-location-btn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+/* =========================================
+   LOCATION SEARCH
+========================================= */
+
+.location-search-form {
+    display: flex;
+    align-items: stretch;
+    gap: 10px;
+}
+
+.location-search-input {
+    flex: 1;
+    min-width: 0;
+    min-height: 46px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 13px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg-tertiary);
+    color: var(--text-muted);
+    transition: 0.2s ease;
+}
+
+.location-search-input:focus-within {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.location-search-input input {
+    width: 100%;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 13px;
+}
+
+.location-search-input input::placeholder {
+    color: var(--text-muted);
+}
+
+.location-search-form > button {
+    min-width: 90px;
+    padding: 0 18px;
+    border: none;
+    border-radius: 9px;
+    background: var(--primary);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 650;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.location-search-form > button:hover {
+    background: var(--accent);
+}
+
+.location-search-form > button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* =========================================
+   MAP
+========================================= */
+
+.location-map-wrapper {
+    width: 100%;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    background: var(--bg-tertiary);
+}
+
+.location-map {
+    width: 100%;
+    height: 350px;
+    z-index: 1;
+}
+
+.location-map .leaflet-control-attribution {
+    font-size: 10px;
+}
+
+.location-map .leaflet-control-zoom a {
+    background: #ffffff;
+    color: #172033;
+}
+
+.map-instruction {
+    min-height: 40px;
+    padding: 10px 13px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-top: 1px solid var(--border);
+    background: var(--bg-secondary);
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.map-instruction svg {
+    flex-shrink: 0;
+    color: var(--accent);
+}
+
+/* Custom map marker */
+
+.findora-map-marker-wrapper {
+    background: transparent;
+    border: none;
+}
+
+.findora-map-marker {
+    width: 26px;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 3px solid #ffffff;
+    border-radius: 50% 50% 50% 0;
+    background: #2563eb;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.35);
+    transform: rotate(-45deg);
+}
+
+.findora-map-marker span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #ffffff;
+}
+
+/* =========================================
+   LOCATION STATUS
+========================================= */
+
+.location-status,
+.location-error {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 11px 13px;
+    border-radius: 9px;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.location-status {
+    border: 1px solid rgba(34, 197, 94, 0.2);
+    background: rgba(34, 197, 94, 0.08);
+    color: var(--success);
+}
+
+.location-error {
+    border: 1px solid rgba(239, 68, 68, 0.2);
+    background: rgba(239, 68, 68, 0.08);
+    color: var(--danger);
+}
+
+.location-status svg {
+    flex-shrink: 0;
+}
+
+.location-fields-grid {
+    padding-top: 4px;
+}
+
+/* =========================================
+   LOADING
+========================================= */
+
+.location-spin {
+    animation: locationSpin 0.9s linear infinite;
+}
+
+@keyframes locationSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* =========================================
+   FORM ACTIONS
+========================================= */
+
+.report-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    padding-top: 5px;
+}
+
+.report-submit-btn {
+    min-height: 46px;
+    min-width: 160px;
+    padding: 11px 24px;
+    border: none;
+    border-radius: 10px;
+    background: var(--primary);
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.report-submit-btn:hover {
+    background: var(--accent);
+    transform: translateY(-1px);
+}
+
+.report-submit-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+    .report-form {
+        gap: 23px;
+    }
+
+    .report-form-grid {
+        gap: 16px;
+    }
+
+    .location-form-section {
+        padding: 17px;
+    }
+
+    .location-section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .current-location-btn {
+        width: 100%;
+    }
+
+    .location-map {
+        height: 300px;
+    }
+}
+
+@media (max-width: 520px) {
+    .report-form-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .report-form-field.full-width {
+        grid-column: auto;
+    }
+
+    .location-search-form {
+        flex-direction: column;
+    }
+
+    .location-search-form > button {
+        min-height: 43px;
+        width: 100%;
+    }
+
+    .location-map {
+        height: 260px;
+    }
+
+    .map-instruction {
+        align-items: flex-start;
+        font-size: 11px;
+    }
+
+    .report-submit-btn {
+        width: 100%;
+    }
+
+    .report-form-actions {
+        width: 100%;
+    }
+}

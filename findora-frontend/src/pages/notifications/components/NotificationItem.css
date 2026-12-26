@@ -1,0 +1,235 @@
+
+.notification-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 20px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  transition: 0.25s ease;
+  animation: notificationFade 0.35s ease both;
+}
+
+.notification-item:hover {
+  border-color: var(--border-active);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+  transform: translateY(-2px);
+}
+
+.notification-item.unread {
+  background: var(--bg-tertiary);
+  border-left: 3px solid var(--accent);
+}
+
+/* Notification Icon */
+
+.notification-item-icon {
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+}
+
+.notification-item-icon.match {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.notification-item-icon.message {
+  background: rgba(168, 85, 247, 0.12);
+  color: #a855f7;
+}
+
+.notification-item-icon.report {
+  background: rgba(34, 197, 94, 0.12);
+  color: #22c55e;
+}
+
+.notification-item-icon.security {
+  background: rgba(245, 158, 11, 0.12);
+  color: #f59e0b;
+}
+
+.notification-item-icon.system,
+.notification-item-icon.default {
+  background: var(--bg-tertiary);
+  color: var(--text-secondary);
+}
+
+/* Notification Content */
+
+.notification-item-content {
+  min-width: 0;
+  flex: 1;
+}
+
+.notification-item-title-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.notification-item-title-row h3 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.notification-unread-dot {
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+}
+
+.notification-item-content p {
+  margin: 8px 0 10px;
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.notification-item-time {
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 550;
+}
+
+/* Action Buttons */
+
+.notification-item-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+}
+
+.notification-item-action {
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
+  min-height: 34px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  border: 1px solid transparent;
+  border-radius: 9px;
+  outline: none;
+
+  background: transparent;
+  appearance: none;
+  -webkit-appearance: none;
+
+  font-size: 0;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+/* Mark as Read */
+
+.notification-item-action.mark {
+  color: var(--success);
+  background: rgba(34, 197, 94, 0.10);
+  border-color: rgba(34, 197, 94, 0.18);
+}
+
+.notification-item-action.mark:hover {
+  color: #22c55e;
+  background: rgba(34, 197, 94, 0.18);
+  border-color: rgba(34, 197, 94, 0.3);
+}
+
+/* Delete */
+
+.notification-item-action.delete {
+  color: var(--text-muted);
+  background: transparent;
+  border-color: transparent;
+}
+
+.notification-item-action.delete:hover {
+  color: var(--danger);
+  background: rgba(239, 68, 68, 0.12);
+  border-color: rgba(239, 68, 68, 0.2);
+}
+
+/* Lucide SVG Icons */
+
+.notification-item-action svg {
+  display: block;
+  width: 17px;
+  height: 17px;
+  min-width: 17px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+/* Focus Accessibility */
+
+.notification-item-action:focus-visible {
+  outline: 3px solid var(--accent-soft);
+  outline-offset: 2px;
+}
+
+/* Animation */
+
+@keyframes notificationFade {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+  .notification-item {
+    gap: 11px;
+    padding: 15px 12px;
+  }
+
+  .notification-item-icon {
+    width: 39px;
+    height: 39px;
+  }
+
+  .notification-item-title-row h3 {
+    font-size: 13px;
+  }
+
+  .notification-item-content p {
+    font-size: 12px;
+  }
+
+  .notification-item-actions {
+    flex-direction: column;
+  }
+}
+
+.notification-item-action.mark,
+.notification-item-action.delete {
+  cursor: pointer !important;
+}

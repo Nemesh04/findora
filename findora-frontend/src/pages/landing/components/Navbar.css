@@ -1,0 +1,583 @@
+
+/* =========================================
+   FINDORA NAVBAR - PREMIUM GLASSMORPHISM
+========================================= */
+
+.landing-navbar {
+    width: 100%;
+    height: 82px;
+
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+
+    /* Premium Glass Effect */
+    background: rgba(12, 22, 45, 0.58);
+
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+
+    border-bottom: 1px solid rgba(140, 180, 255, 0.16);
+
+    box-shadow:
+        0 8px 32px rgba(0, 0, 0, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.04);
+
+    transition:
+        background 0.3s ease,
+        border 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+/* =========================================
+   NAV CONTAINER
+========================================= */
+
+.nav-container {
+    width: min(1240px, 92%);
+    height: 100%;
+    margin: auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* =========================================
+   LOGO
+========================================= */
+
+.nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+
+    font-size: 26px;
+    font-weight: 800;
+    color: #f5f8ff;
+    letter-spacing: -1px;
+    text-decoration: none;
+}
+
+.nav-logo-icon {
+    width: 42px;
+    height: 42px;
+
+    display: grid;
+    place-items: center;
+
+    color: #fff;
+    border-radius: 13px;
+
+    background: linear-gradient(135deg, #3978ff, #7957ff);
+
+    box-shadow: 0 0 22px rgba(57, 120, 255, 0.3);
+}
+
+.logo-dot {
+    color: #00d5ff;
+}
+
+/* =========================================
+   NAVIGATION LINKS
+========================================= */
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+.nav-links > a {
+    position: relative;
+
+    color: #a3b0ca;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+
+    transition: color 0.3s ease;
+}
+
+.nav-links > a::after {
+    content: "";
+    position: absolute;
+
+    left: 0;
+    bottom: -7px;
+
+    width: 0;
+    height: 2px;
+
+    border-radius: 5px;
+    background: linear-gradient(90deg, #00d5ff, #3978ff);
+
+    transition: width 0.3s ease;
+}
+
+.nav-links > a:hover {
+    color: #00d5ff;
+}
+
+.nav-links > a:hover::after {
+    width: 100%;
+}
+
+/* =========================================
+   NAV ACTIONS
+========================================= */
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.nav-login,
+.nav-register {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+
+    transition: all 0.3s ease;
+}
+
+.nav-login {
+    color: #c4cde0;
+}
+
+.nav-login:hover {
+    color: #00d5ff;
+}
+
+.nav-register {
+    padding: 12px 19px;
+
+    color: #fff;
+    border-radius: 11px;
+
+    background: linear-gradient(135deg, #3978ff, #7957ff);
+
+    box-shadow: 0 5px 20px rgba(57, 120, 255, 0.2);
+}
+
+.nav-register:hover {
+    transform: translateY(-3px);
+
+    box-shadow: 0 8px 25px rgba(57, 120, 255, 0.35);
+}
+
+/* =========================================
+   MOBILE MENU BUTTON
+========================================= */
+
+.nav-menu-btn,
+.mobile-nav-actions {
+    display: none;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 900px) {
+
+    .nav-links {
+        gap: 20px;
+    }
+
+}
+
+/* =========================================
+   MOBILE / SMALL TABLET
+========================================= */
+
+@media (max-width: 768px) {
+
+    .landing-navbar {
+        height: 72px;
+    }
+
+    .nav-logo {
+        font-size: 23px;
+    }
+
+    .nav-menu-btn {
+        display: grid;
+        place-items: center;
+
+        background: transparent;
+        color: #f5f8ff;
+
+        cursor: pointer;
+        transition: color 0.3s ease;
+    }
+
+    .nav-menu-btn:hover {
+        color: #00d5ff;
+    }
+
+    .nav-actions {
+        display: none;
+    }
+
+    /* Mobile Glass Menu */
+
+    .nav-links {
+        position: absolute;
+
+        top: 72px;
+        left: 0;
+
+        width: 100%;
+        padding: 25px 5%;
+
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 23px;
+
+        background: rgba(12, 22, 45, 0.92);
+
+        backdrop-filter: blur(24px) saturate(180%);
+        -webkit-backdrop-filter: blur(24px) saturate(180%);
+
+        border-bottom: 1px solid rgba(140, 180, 255, 0.16);
+
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+    }
+
+    .nav-links.active {
+        display: flex;
+        animation: navDrop 0.3s ease;
+    }
+
+    .nav-links > a {
+        font-size: 15px;
+    }
+
+    /* Mobile Login/Register */
+
+    .mobile-nav-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+
+        padding-top: 15px;
+
+        border-top: 1px solid rgba(153, 178, 255, 0.12);
+    }
+
+    .mobile-nav-actions .nav-register {
+        justify-content: center;
+    }
+
+}
+
+/* =========================================
+   MOBILE ANIMATION
+========================================= */
+
+@keyframes navDrop {
+
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+/* =========================================
+   FINDORA NAVBAR - PREMIUM GLASSMORPHISM
+========================================= */
+
+.landing-navbar {
+    width: 100%;
+    height: 82px;
+
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+
+    background: rgba(12, 22, 45, 0.58);
+
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+
+    border-bottom: 1px solid rgba(140, 180, 255, 0.16);
+
+    box-shadow:
+        0 8px 32px rgba(0, 0, 0, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.04);
+
+    transition:
+        background 0.3s ease,
+        border 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+/* NAV CONTAINER */
+
+.nav-container {
+    width: min(1240px, 92%);
+    height: 100%;
+    margin: auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* LOGO */
+
+.nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+
+    font-size: 26px;
+    font-weight: 800;
+    color: #f5f8ff;
+    letter-spacing: -1px;
+    text-decoration: none;
+}
+
+.nav-logo-icon {
+    width: 42px;
+    height: 42px;
+
+    display: grid;
+    place-items: center;
+
+    color: #fff;
+    border-radius: 13px;
+
+    background: linear-gradient(135deg, #3978ff, #7957ff);
+
+    box-shadow: 0 0 22px rgba(57, 120, 255, 0.3);
+}
+
+.logo-dot {
+    color: #00d5ff;
+}
+
+/* NAVIGATION LINKS */
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+.nav-links > a {
+    position: relative;
+
+    color: #a3b0ca;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+
+    transition: color 0.3s ease;
+}
+
+/* BOTTOM UNDERLINE */
+
+.nav-links > a::after {
+    content: "";
+    position: absolute;
+
+    left: 0;
+    bottom: -7px;
+
+    width: 0;
+    height: 2px;
+
+    border-radius: 5px;
+    background: linear-gradient(90deg, #00d5ff, #3978ff);
+
+    transition: width 0.3s ease;
+}
+
+/* HOVER + ACTIVE */
+
+.nav-links > a:hover,
+.nav-links > a.active {
+    color: #00d5ff;
+}
+
+.nav-links > a:hover::after,
+.nav-links > a.active::after {
+    width: 100%;
+}
+
+/* NAV ACTIONS */
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.nav-login,
+.nav-register {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+
+    transition: all 0.3s ease;
+}
+
+.nav-login {
+    color: #c4cde0;
+}
+
+.nav-login:hover {
+    color: #00d5ff;
+}
+
+.nav-register {
+    padding: 12px 19px;
+
+    color: #fff;
+    border-radius: 11px;
+
+    background: linear-gradient(135deg, #3978ff, #7957ff);
+
+    box-shadow: 0 5px 20px rgba(57, 120, 255, 0.2);
+}
+
+.nav-register:hover {
+    transform: translateY(-3px);
+
+    box-shadow: 0 8px 25px rgba(57, 120, 255, 0.35);
+}
+
+/* MOBILE MENU BUTTON */
+
+.nav-menu-btn,
+.mobile-nav-actions {
+    display: none;
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+    .nav-links {
+        gap: 20px;
+    }
+}
+
+/* MOBILE / SMALL TABLET */
+
+@media (max-width: 768px) {
+
+    .landing-navbar {
+        height: 72px;
+    }
+
+    .nav-logo {
+        font-size: 23px;
+    }
+
+    .nav-menu-btn {
+        display: grid;
+        place-items: center;
+
+        background: transparent;
+        color: #f5f8ff;
+
+        cursor: pointer;
+        transition: color 0.3s ease;
+    }
+
+    .nav-menu-btn:hover {
+        color: #00d5ff;
+    }
+
+    .nav-actions {
+        display: none;
+    }
+
+    /* MOBILE GLASS MENU */
+
+    .nav-links {
+        position: absolute;
+
+        top: 72px;
+        left: 0;
+
+        width: 100%;
+        padding: 25px 5%;
+
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 23px;
+
+        background: rgba(12, 22, 45, 0.92);
+
+        backdrop-filter: blur(24px) saturate(180%);
+        -webkit-backdrop-filter: blur(24px) saturate(180%);
+
+        border-bottom: 1px solid rgba(140, 180, 255, 0.16);
+
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+    }
+
+    .nav-links.active {
+        display: flex;
+        animation: navDrop 0.3s ease;
+    }
+
+    .nav-links > a {
+        font-size: 15px;
+        width: fit-content;
+    }
+
+    /* MOBILE LOGIN / REGISTER */
+
+    .mobile-nav-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+
+        padding-top: 15px;
+
+        border-top: 1px solid rgba(153, 178, 255, 0.12);
+    }
+
+    .mobile-nav-actions .nav-register {
+        justify-content: center;
+    }
+}
+
+/* MOBILE ANIMATION */
+
+@keyframes navDrop {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

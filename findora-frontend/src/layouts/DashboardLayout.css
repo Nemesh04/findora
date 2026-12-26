@@ -1,0 +1,128 @@
+
+/* ========================================
+   FINDORA DASHBOARD - MAIN LAYOUT
+======================================== */
+
+:root {
+    --dashboard-sidebar-width: 260px;
+    --dashboard-content-padding: 30px;
+}
+
+.findora-dashboard {
+    display: flex;
+    width: 100%;
+    min-height: 100vh;
+    background: var(--bg-primary);
+}
+
+/* MAIN CONTENT */
+
+.dashboard-main {
+    flex: 1;
+    width: calc(100% - var(--dashboard-sidebar-width));
+    min-width: 0;
+    min-height: 100vh;
+    margin-left: var(--dashboard-sidebar-width);
+    display: flex;
+    flex-direction: column;
+}
+
+/* PAGE CONTENT */
+
+.dashboard-content {
+    width: 100%;
+    max-width: 1700px;
+    margin: 0 auto;
+    padding: var(--dashboard-content-padding);
+    box-sizing: border-box;
+    flex: 1;
+}
+
+/* MOBILE ELEMENTS */
+
+.dashboard-mobile-top {
+    display: none;
+}
+
+.dashboard-overlay {
+    display: none;
+}
+
+/* ========================================
+   TABLET & MOBILE
+======================================== */
+
+@media (max-width: 900px) {
+
+    .dashboard-main {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .dashboard-content {
+        padding: 22px;
+    }
+
+    .dashboard-mobile-top {
+        height: 68px;
+        padding: 0 22px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: var(--bg-secondary);
+        border-bottom: 1px solid var(--border);
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        box-sizing: border-box;
+    }
+
+    .dashboard-mobile-top button {
+        border: none;
+        background: transparent;
+        color: var(--text-primary);
+        cursor: pointer;
+    }
+
+    .dashboard-mobile-top strong {
+        color: var(--text-primary);
+        font-size: 21px;
+    }
+
+    .mobile-avatar {
+        width: 35px;
+        height: 35px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        background: var(--gradient-primary);
+        color: white;
+        font-weight: 700;
+    }
+
+    .dashboard-overlay {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.65);
+        z-index: 90;
+    }
+}
+
+/* ========================================
+   SMALL MOBILE
+======================================== */
+
+@media (max-width: 600px) {
+
+    .dashboard-content {
+        padding: 16px;
+    }
+}
+
+@media (max-width: 380px) {
+
+    .dashboard-content {
+        padding: 12px;
+    }
+}

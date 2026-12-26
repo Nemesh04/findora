@@ -1,0 +1,81 @@
+
+/* ========================================
+   START CHAT BUTTON
+======================================== */
+
+.match-details-actions .match-start-chat-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    gap: 10px;
+
+    min-width: 155px;
+    min-height: 46px;
+    padding: 0 22px;
+
+    border: 1px solid transparent;
+    border-radius: 12px;
+
+    background: linear-gradient(135deg, #2563eb 0%, #0891b2 100%);
+    color: #ffffff;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+
+    cursor: pointer;
+    outline: none;
+
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.18);
+    transition: background 0.25s ease,
+                box-shadow 0.25s ease,
+                transform 0.25s ease;
+}
+
+.match-details-actions .match-start-chat-btn:hover:not(:disabled) {
+    background: linear-gradient(135deg, #1d4ed8 0%, #0e7490 100%);
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.28);
+    transform: translateY(-2px);
+}
+
+.match-details-actions .match-start-chat-btn:active:not(:disabled) {
+    transform: translateY(0);
+    box-shadow: 0 3px 8px rgba(37, 99, 235, 0.2);
+}
+
+.match-details-actions .match-start-chat-btn:focus-visible {
+    outline: 3px solid rgba(59, 130, 246, 0.3);
+    outline-offset: 3px;
+}
+
+.match-details-actions .match-start-chat-btn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* Loading Icon */
+
+.match-start-chat-btn .chat-send-loader {
+    animation: chatButtonSpin 0.8s linear infinite;
+}
+
+@keyframes chatButtonSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+    .match-details-actions .match-start-chat-btn {
+        width: 100%;
+        min-width: 0;
+        min-height: 48px;
+    }
+}

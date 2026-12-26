@@ -1,0 +1,86 @@
+
+/* ========================================
+   NOTIFICATION LIST
+======================================== */
+
+.notification-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ========================================
+   EMPTY STATE
+======================================== */
+
+.notification-empty {
+  min-height: 280px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 25px;
+  text-align: center;
+
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+
+/* Empty Icon */
+
+.notification-empty-icon {
+  width: 65px;
+  height: 65px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 17px;
+
+  border-radius: 20px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+/* Empty Heading */
+
+.notification-empty h3 {
+  margin: 0 0 8px;
+  color: var(--text-primary);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+/* Empty Description */
+
+.notification-empty p {
+  max-width: 330px;
+  margin: 0;
+
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 480px) {
+  .notification-empty {
+    min-height: 240px;
+    padding: 20px 15px;
+  }
+
+  .notification-empty-icon {
+    width: 58px;
+    height: 58px;
+  }
+
+  .notification-empty h3 {
+    font-size: 16px;
+  }
+
+  .notification-empty p {
+    font-size: 12px;
+  }
+}

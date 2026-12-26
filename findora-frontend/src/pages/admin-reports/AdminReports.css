@@ -1,0 +1,541 @@
+/* ==========================================
+   ADMIN REPORTS PAGE
+========================================== */
+
+.admin-reports-page {
+    width: 100%;
+    color: #e8f0fc;
+    animation: adminReportFade 0.4s ease;
+}
+
+
+/* ==========================================
+   HEADER
+========================================== */
+
+.admin-reports-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+.admin-reports-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #62a5ff;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+    margin-bottom: 12px;
+}
+
+.admin-reports-header h1 {
+    color: #f3f7ff;
+    font-size: clamp(24px, 3vw, 31px);
+    margin: 0 0 9px;
+}
+
+.admin-reports-header p {
+    color: #8d9db3;
+    font-size: 13px;
+    margin: 0;
+}
+
+.admin-reports-refresh {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 11px 17px;
+    border: 1px solid #294364;
+    border-radius: 9px;
+    background: #172a46;
+    color: #e5efff;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.admin-reports-refresh:hover {
+    background: #21436d;
+    border-color: #438bff;
+}
+
+.admin-reports-refresh:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+
+/* ==========================================
+   HANDOVER SECTION
+========================================== */
+
+.admin-handover-section {
+    margin-top: 38px;
+    padding: 25px;
+    border: 1px solid #203957;
+    border-radius: 15px;
+    background:
+        linear-gradient(
+            145deg,
+            rgba(22, 43, 70, 0.96),
+            rgba(13, 27, 47, 0.98)
+        );
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+}
+
+.admin-handover-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    margin-bottom: 24px;
+}
+
+.admin-handover-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    color: #58c7ed;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+}
+
+.admin-handover-header h2 {
+    margin: 0 0 8px;
+    color: #f2f7ff;
+    font-size: 22px;
+    font-weight: 750;
+}
+
+.admin-handover-header p {
+    margin: 0;
+    color: #91a5bd;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.admin-handover-refresh {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 14px;
+    border: 1px solid #315474;
+    border-radius: 8px;
+    background: #183451;
+    color: #d8edff;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.admin-handover-refresh:hover {
+    background: #21496e;
+    border-color: #49a9e5;
+}
+
+.admin-handover-refresh:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+
+/* ==========================================
+   HANDOVER STATS
+========================================== */
+
+.admin-handover-stats {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 13px;
+    margin-bottom: 25px;
+}
+
+.admin-handover-stat {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    padding: 17px 14px;
+    border: 1px solid #29435f;
+    border-radius: 11px;
+    background: rgba(21, 43, 69, 0.85);
+    transition: 0.25s ease;
+}
+
+.admin-handover-stat:hover {
+    transform: translateY(-3px);
+    border-color: #3b6b99;
+    background: #1a3859;
+}
+
+.admin-handover-stat-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+}
+
+.admin-handover-stat-icon.blue {
+    color: #65a8ff;
+    background: rgba(65, 137, 255, 0.14);
+}
+
+.admin-handover-stat-icon.orange {
+    color: #ffbd73;
+    background: rgba(255, 171, 76, 0.13);
+}
+
+.admin-handover-stat-icon.cyan {
+    color: #59d6e9;
+    background: rgba(61, 208, 230, 0.13);
+}
+
+.admin-handover-stat-icon.purple {
+    color: #bb9bff;
+    background: rgba(163, 119, 255, 0.13);
+}
+
+.admin-handover-stat-icon.green {
+    color: #5ce0a1;
+    background: rgba(61, 211, 137, 0.13);
+}
+
+.admin-handover-stat > div:last-child {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.admin-handover-stat span {
+    color: #9bacc2;
+    font-size: 10px;
+    line-height: 1.4;
+}
+
+.admin-handover-stat strong {
+    color: #f2f7ff;
+    font-size: 23px;
+    font-weight: 800;
+}
+
+
+/* ==========================================
+   HANDOVER TABLE CONTAINER
+========================================== */
+
+.admin-handover-table-wrapper {
+    overflow: hidden;
+    border: 1px solid #29425e;
+    border-radius: 11px;
+    background: rgba(10, 25, 43, 0.62);
+}
+
+.admin-handover-table-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 18px 20px;
+    border-bottom: 1px solid #263d58;
+}
+
+.admin-handover-table-heading h3 {
+    margin: 0 0 6px;
+    color: #eaf3ff;
+    font-size: 14px;
+}
+
+.admin-handover-table-heading p {
+    margin: 0;
+    color: #8297b0;
+    font-size: 11px;
+}
+
+.admin-handover-count {
+    flex-shrink: 0;
+    padding: 7px 10px;
+    border: 1px solid #31577a;
+    border-radius: 20px;
+    background: rgba(49, 111, 164, 0.13);
+    color: #8ac8ff;
+    font-size: 10px;
+    font-weight: 750;
+}
+
+
+/* ==========================================
+   HANDOVER TABLE
+========================================== */
+
+.admin-handover-table-scroll {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.admin-handover-table {
+    width: 100%;
+    min-width: 850px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.admin-handover-table th {
+    padding: 14px 16px;
+    background: rgba(27, 48, 73, 0.8);
+    color: #91a9c4;
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: 0.4px;
+    white-space: nowrap;
+}
+
+.admin-handover-table td {
+    padding: 16px;
+    border-top: 1px solid rgba(46, 69, 96, 0.65);
+    color: #dce9f8;
+    font-size: 11px;
+    vertical-align: middle;
+}
+
+.admin-handover-table tbody tr {
+    transition: background 0.2s ease;
+}
+
+.admin-handover-table tbody tr:hover {
+    background: rgba(53, 95, 138, 0.13);
+}
+
+.admin-handover-item {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 150px;
+}
+
+.admin-handover-item strong {
+    color: #eaf4ff;
+    font-size: 12px;
+}
+
+.admin-handover-item span {
+    color: #62b3ff;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.admin-handover-item small {
+    color: #839ab5;
+    font-size: 10px;
+}
+
+.admin-handover-user {
+    color: #c6d6e9;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.admin-handover-confirmation {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 9px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 750;
+    white-space: nowrap;
+}
+
+.admin-handover-confirmation.confirmed {
+    border: 1px solid rgba(57, 207, 137, 0.28);
+    background: rgba(43, 184, 116, 0.12);
+    color: #64e3a8;
+}
+
+.admin-handover-confirmation.waiting {
+    border: 1px solid rgba(255, 184, 91, 0.25);
+    background: rgba(255, 174, 75, 0.1);
+    color: #ffc47e;
+}
+
+.admin-handover-status {
+    display: inline-flex;
+    align-items: center;
+    padding: 7px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 750;
+    white-space: nowrap;
+}
+
+.admin-handover-status.completed {
+    border: 1px solid rgba(59, 211, 140, 0.3);
+    background: rgba(48, 190, 122, 0.12);
+    color: #66e3a8;
+}
+
+.admin-handover-status.pending {
+    border: 1px solid rgba(255, 184, 91, 0.28);
+    background: rgba(255, 174, 75, 0.1);
+    color: #ffc47e;
+}
+
+
+/* ==========================================
+   EMPTY / LOADING
+========================================== */
+
+.admin-handover-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 190px;
+    padding: 30px 20px;
+    color: #6fa9db;
+    text-align: center;
+}
+
+.admin-handover-empty strong {
+    color: #dceaff;
+    font-size: 13px;
+}
+
+.admin-handover-empty span {
+    color: #8297b0;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+
+/* ==========================================
+   ANIMATIONS
+========================================== */
+
+.admin-report-spin {
+    animation: adminReportSpin 1s linear infinite;
+}
+
+@keyframes adminReportSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes adminReportFade {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 1200px) {
+
+    .admin-handover-stats {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .admin-handover-section {
+        padding: 18px;
+    }
+
+    .admin-handover-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .admin-handover-stat {
+        padding: 14px 11px;
+    }
+
+    .admin-handover-header h2 {
+        font-size: 19px;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .admin-reports-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .admin-reports-refresh {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .admin-handover-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .admin-handover-refresh {
+        width: 100%;
+    }
+
+    .admin-handover-stats {
+        grid-template-columns: 1fr 1fr;
+        gap: 9px;
+    }
+
+    .admin-handover-stat {
+        gap: 9px;
+        padding: 12px 9px;
+    }
+
+    .admin-handover-stat-icon {
+        width: 32px;
+        height: 32px;
+    }
+
+    .admin-handover-stat span {
+        font-size: 9px;
+    }
+
+    .admin-handover-stat strong {
+        font-size: 20px;
+    }
+
+    .admin-handover-table-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 15px;
+    }
+
+}
+
+@media (max-width: 380px) {
+
+    .admin-handover-stats {
+        grid-template-columns: 1fr;
+    }
+
+}

@@ -1,0 +1,131 @@
+
+.notification-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.notification-heading {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.notification-heading-icon {
+  width: 54px;
+  height: 54px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 16px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.notification-heading-icon span {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  top: 11px;
+  right: 11px;
+  border: 2px solid var(--bg-secondary);
+  border-radius: 50%;
+  background: var(--danger);
+}
+
+.notification-heading h1 {
+  margin: 0 0 6px;
+  color: var(--text-primary);
+  font-size: 27px;
+  font-weight: 750;
+}
+
+.notification-heading p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.notification-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.notification-action-btn,
+.notification-clear-btn {
+  height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 14px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.notification-action-btn {
+  border: 1px solid var(--border-active);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.notification-clear-btn {
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  background: rgba(239, 68, 68, 0.08);
+  color: var(--danger);
+}
+
+.notification-action-btn:hover:not(:disabled) {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
+}
+
+.notification-clear-btn:hover {
+  background: rgba(239, 68, 68, 0.16);
+  border-color: var(--danger);
+}
+
+.notification-action-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.notification-action-btn:focus-visible,
+.notification-clear-btn:focus-visible {
+  outline: 3px solid var(--accent-soft);
+  outline-offset: 2px;
+}
+
+@media (max-width: 850px) {
+  .notification-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 480px) {
+  .notification-header-actions {
+    width: 100%;
+  }
+
+  .notification-action-btn,
+  .notification-clear-btn {
+    flex: 1;
+    padding: 0 9px;
+  }
+
+  .notification-heading h1 {
+    font-size: 23px;
+  }
+}

@@ -1,0 +1,227 @@
+/* ========================================
+   EDIT PROFILE FORM
+======================================== */
+
+.profile-form-card {
+    padding: 25px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+}
+
+/* ========================================
+   FORM HEADING
+======================================== */
+
+.profile-form-heading h2 {
+    margin: 0 0 6px;
+    color: var(--text-primary);
+    font-size: 19px;
+}
+
+.profile-form-heading p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+/* ========================================
+   PROFILE IMAGE
+======================================== */
+
+.edit-profile-avatar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 25px 0;
+}
+
+.edit-avatar-preview {
+    display: grid;
+    place-items: center;
+
+    width: 95px;
+    height: 95px;
+    overflow: hidden;
+
+    border: 3px solid var(--accent-soft);
+    border-radius: 50%;
+
+    background: var(--bg-tertiary);
+    color: var(--accent);
+
+    font-size: 32px;
+    font-weight: 700;
+}
+
+.edit-avatar-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.edit-avatar-upload {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: .2s;
+}
+
+.edit-avatar-upload:hover {
+    opacity: .8;
+}
+
+.edit-avatar-upload input {
+    display: none;
+}
+
+.edit-profile-avatar small,
+.profile-form-grid small {
+    color: var(--text-muted);
+    font-size: 10px;
+}
+
+/* ========================================
+   FORM GRID
+======================================== */
+
+.profile-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.profile-form-grid label,
+.password-form label {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* ========================================
+   INPUT FIELDS
+======================================== */
+
+.profile-form-grid input,
+.password-form input {
+    width: 100%;
+    box-sizing: border-box;
+
+    padding: 12px 13px;
+
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    outline: none;
+
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+
+    font-family: inherit;
+    font-size: 12px;
+
+    transition: .2s;
+}
+
+.profile-form-grid input::placeholder,
+.password-form input::placeholder {
+    color: var(--text-muted);
+}
+
+.profile-form-grid input:focus,
+.password-form input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.profile-form-grid input:disabled {
+    background: var(--bg-primary);
+    color: var(--text-muted);
+    border-color: var(--border);
+    cursor: not-allowed;
+}
+
+/* ========================================
+   FORM ACTIONS
+======================================== */
+
+.profile-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.profile-cancel-btn,
+.profile-save-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+
+    padding: 11px 17px;
+
+    border-radius: 9px;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: .2s;
+}
+
+.profile-cancel-btn {
+    border: 1px solid var(--border);
+    background: var(--bg-tertiary);
+    color: var(--text-secondary);
+}
+
+.profile-cancel-btn:hover:not(:disabled) {
+    background: var(--bg-primary);
+    border-color: var(--border-active);
+}
+
+.profile-save-btn {
+    border: 1px solid transparent;
+    background: var(--primary);
+    color: #fff;
+}
+
+.profile-save-btn:hover:not(:disabled) {
+    background: var(--accent);
+    transform: translateY(-2px);
+}
+
+.profile-save-btn:disabled,
+.profile-cancel-btn:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 600px) {
+    .profile-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-form-actions {
+        flex-direction: column-reverse;
+    }
+
+    .profile-form-actions button {
+        width: 100%;
+    }
+}

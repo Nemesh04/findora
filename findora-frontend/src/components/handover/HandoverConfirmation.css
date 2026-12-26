@@ -1,0 +1,189 @@
+
+.handover-card {
+    width: 100%;
+    margin-top: 24px;
+    padding: 24px;
+    background: #ffffff;
+    border: 1px solid #e5eaf3;
+    border-radius: 16px;
+    box-shadow: 0 8px 28px rgba(15, 35, 75, 0.05);
+}
+
+.handover-card-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 24px;
+}
+
+.handover-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 13px;
+    color: #2563eb;
+    background: #eff6ff;
+}
+
+.handover-card-header h3 {
+    margin: 0 0 5px;
+    color: #172554;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.handover-card-header p,
+.handover-step p {
+    margin: 0;
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.handover-progress {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.handover-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    padding: 15px;
+    border: 1px solid #e5eaf3;
+    border-radius: 12px;
+    background: #f8fafc;
+}
+
+.handover-step.completed {
+    border-color: #bbf7d0;
+    background: #f0fdf4;
+}
+
+.handover-step-icon {
+    display: flex;
+    color: #94a3b8;
+}
+
+.handover-step.completed .handover-step-icon {
+    color: #16a34a;
+}
+
+.handover-step strong {
+    display: block;
+    margin-bottom: 4px;
+    color: #1e293b;
+    font-size: 13px;
+}
+
+.handover-completed,
+.handover-waiting {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 15px;
+    border-radius: 12px;
+}
+
+.handover-completed {
+    color: #15803d;
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+}
+
+.handover-waiting {
+    color: #a16207;
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+}
+
+.handover-completed strong,
+.handover-waiting strong {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 14px;
+}
+
+.handover-completed p,
+.handover-waiting p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.handover-action {
+    padding-top: 17px;
+    border-top: 1px solid #e5eaf3;
+}
+
+.handover-action p {
+    margin: 0 0 14px;
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.handover-action button {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 11px 18px;
+    border: none;
+    border-radius: 9px;
+    color: #ffffff;
+    background: #2563eb;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.handover-action button:hover:not(:disabled) {
+    background: #1d4ed8;
+    transform: translateY(-1px);
+}
+
+.handover-action button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.handover-loading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 20px;
+    color: #64748b;
+    font-size: 13px;
+}
+
+.handover-spin {
+    animation: handover-spin 1s linear infinite;
+}
+
+@keyframes handover-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (max-width: 600px) {
+    .handover-card {
+        padding: 17px;
+    }
+
+    .handover-progress {
+        grid-template-columns: 1fr;
+    }
+
+    .handover-action button {
+        width: 100%;
+    }
+}
