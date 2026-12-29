@@ -1,11 +1,41 @@
+
 import React, { useEffect, useState } from "react";
-import { ArrowLeft, CalendarDays, MapPin, Pencil, Trash2 } from "lucide-react";
+import {
+    ArrowLeft,
+    CalendarDays,
+    MapPin,
+    Pencil,
+    Trash2
+} from "lucide-react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { toast } from "react-hot-toast";
 import API from "../../services/api";
 import { useAuth } from "../../context/AuthContext";
 import ReportStatusBadge from "./components/ReportStatusBadge";
 import "./ReportDetails.css";
+
+// Backend base URL
+const API_BASE_URL = (
+    process.env.REACT_APP_API_BASE_URL || "http://127.0.0.1:8000/api/v1"
+)
+    .replace(/\/api\/v1\/?$/, "")
+    .replace(/\/$/, "");
+
+// Convert relative image URL into absolute URL
+const getImageUrl = (image) => {
+    const rawUrl =
+        typeof image === "string"
+            ? image
+            : image?.image || image?.image_url || image?.url;
+
+    if (!rawUrl) return null;
+
+    if (rawUrl.startsWith("http")) {
+        return rawUrl;
+    }
+
+    return `${API_BASE_URL}/${rawUrl.replace(/^\/+/, "")}`;
+};
 
 const ReportDetails = () => {
     const { id } = useParams();
@@ -34,6 +64,7 @@ const ReportDetails = () => {
     }, [id]);
 
     const ownerId = report?.user?.id ?? report?.user;
+
     const canManage =
         user?.id !== undefined &&
         String(user.id) === String(ownerId);
@@ -59,7 +90,11 @@ const ReportDetails = () => {
     };
 
     if (loading) {
-        return <div className="report-detail-loading">Loading report...</div>;
+        return (
+            <div className="report-detail-loading">
+                Loading report...
+            </div>
+        );
     }
 
     if (!report) {
@@ -71,11 +106,10 @@ const ReportDetails = () => {
         );
     }
 
-    const images = (report.images || []).map((image) =>
-        typeof image === "string"
-            ? image
-            : image.image || image.image_url || image.url
-    ).filter(Boolean);
+    // Get all report images with correct URLs
+    const images = (report.images || [])
+        .map(getImageUrl)
+        .filter(Boolean);
 
     return (
         <div className="report-details-page">
@@ -85,7 +119,9 @@ const ReportDetails = () => {
 
             <div className="report-details-heading">
                 <div>
-                    <span className="reports-eyebrow">REPORT #{report.id}</span>
+                    <span className="reports-eyebrow">
+                        REPORT #{report.id}
+                    </span>
                     <h1>{report.title}</h1>
                     <p>Review the complete item report information.</p>
                 </div>
@@ -99,6 +135,7 @@ const ReportDetails = () => {
                             >
                                 <Pencil size={16} /> Edit
                             </button>
+
                             <button
                                 className="report-delete-btn"
                                 onClick={handleDelete}
@@ -115,16 +152,30 @@ const ReportDetails = () => {
             <div className="report-details-layout">
                 <section className="report-detail-main glass-card">
                     <div className="report-detail-badges">
-                        <span className={`report-type type-${report.report_type?.toLowerCase()}`}>
+                        <span
+                            className={`report-type type-${report.report_type?.toLowerCase()}`}
+                        >
                             {report.report_type}
                         </span>
+
                         <ReportStatusBadge status={report.status} />
                     </div>
 
                     {images.length > 0 ? (
                         <div className="report-detail-gallery">
                             {images.map((image, index) => (
-                                <img key={index} src={image} alt={`${report.title} ${index + 1}`} />
+                                <img
+                                    key={index}
+                                    src={image}
+                                    alt={`${report.title} ${index + 1}`}
+                                    loading="lazy"
+                                    onError={(event) => {
+                                        console.error(
+                                            "Report detail image failed:",
+                                            event.currentTarget.src
+                                        );
+                                    }}
+                                />
                             ))}
                         </div>
                     ) : (
@@ -134,6 +185,7 @@ const ReportDetails = () => {
                     )}
 
                     <h2>Item Description</h2>
+
                     <p className="report-detail-description">
                         {report.description}
                     </p>
@@ -156,12 +208,18 @@ const ReportDetails = () => {
 
                     <div className="detail-info-item">
                         <span>Item Date</span>
-                        <strong><CalendarDays size={15} /> {report.item_date || "—"}</strong>
+                        <strong>
+                            <CalendarDays size={15} />
+                            {report.item_date || "—"}
+                        </strong>
                     </div>
 
                     <div className="detail-info-item">
                         <span>Location</span>
-                        <strong><MapPin size={15} /> {report.location || "—"}</strong>
+                        <strong>
+                            <MapPin size={15} />
+                            {report.location || "—"}
+                        </strong>
                     </div>
 
                     <div className="detail-info-item">
@@ -176,14 +234,18 @@ const ReportDetails = () => {
 
                     <div className="detail-info-item">
                         <span>Reported By</span>
-                        <strong>{report.user_name || "Community Member"}</strong>
+                        <strong>
+                            {report.user_name || "Community Member"}
+                        </strong>
                     </div>
 
                     <div className="detail-info-item">
                         <span>Created On</span>
                         <strong>
                             {report.created_at
-                                ? new Date(report.created_at).toLocaleDateString()
+                                ? new Date(
+                                      report.created_at
+                                  ).toLocaleDateString()
                                 : "—"}
                         </strong>
                     </div>

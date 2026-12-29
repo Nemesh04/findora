@@ -11,6 +11,7 @@ import Dashboard from "../pages/dashboard/Dashboard";
 import Reports from "../pages/reports/Reports";
 import CreateReport from "../pages/reports/CreateReport";
 import ReportDetails from "../pages/reports/ReportDetails";
+import EditReport from "../pages/reports/EditReport";
 
 import Matching from "../pages/matching/Matching";
 import MatchDetails from "../pages/matching/MatchDetails";
@@ -28,6 +29,7 @@ import GuestRoute from "./GuestRoute";
 
 import DashboardLayout from "../layouts/DashboardLayout";
 import HandoverManagement from "../pages/handover-management/HandoverManagement";
+
 
 function AppRoutes() {
     return (
@@ -67,6 +69,11 @@ function AppRoutes() {
                         path="/reports/create"
                         element={<CreateReport />}
                     />
+
+                    <Route
+    path="/reports/:id/edit"
+    element={<EditReport />}
+/>
 
                     <Route
                         path="/reports/:id"

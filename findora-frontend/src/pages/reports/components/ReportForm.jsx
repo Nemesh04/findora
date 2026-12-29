@@ -77,81 +77,85 @@ const ReportForm = ({
     // =========================================
 
     const reverseGeocode = async (latitude, longitude) => {
-        const currentRequest = ++requestIdRef.current;
+    const currentRequest = ++requestIdRef.current;
 
-        updateFormFields({
-            latitude: String(latitude),
-            longitude: String(longitude)
+    // Limit coordinates to 8 decimal places
+    const formattedLatitude = Number(latitude).toFixed(8);
+    const formattedLongitude = Number(longitude).toFixed(8);
+
+    updateFormFields({
+        latitude: formattedLatitude,
+        longitude: formattedLongitude
+    });
+
+    setLocationError("");
+    setLocationMessage("Finding address...");
+
+    try {
+        const params = new URLSearchParams({
+            format: "jsonv2",
+            lat: formattedLatitude,
+            lon: formattedLongitude,
+            zoom: "18",
+            addressdetails: "1"
         });
 
-        setLocationError("");
-        setLocationMessage("Finding address...");
+        const response = await fetch(
+            `https://nominatim.openstreetmap.org/reverse?${params.toString()}`
+        );
 
-        try {
-            const params = new URLSearchParams({
-                format: "jsonv2",
-                lat: String(latitude),
-                lon: String(longitude),
-                zoom: "18",
-                addressdetails: "1"
-            });
-
-            const response = await fetch(
-                `https://nominatim.openstreetmap.org/reverse?${params.toString()}`
-            );
-
-            if (!response.ok) {
-                throw new Error("Address lookup failed.");
-            }
-
-            const data = await response.json();
-
-            // Ignore older requests if the user selects another location.
-            if (currentRequest !== requestIdRef.current) return;
-
-            const address = data.address || {};
-
-            const city =
-                address.city ||
-                address.town ||
-                address.village ||
-                address.municipality ||
-                address.county ||
-                "";
-
-            const state = address.state || "";
-
-            const location =
-                address.neighbourhood ||
-                address.suburb ||
-                address.road ||
-                address.hamlet ||
-                address.residential ||
-                data.name ||
-                "";
-
-            updateFormFields({
-                latitude: String(latitude),
-                longitude: String(longitude),
-                location,
-                city,
-                state
-            });
-
-            setLocationMessage(
-                location || city
-                    ? "Location selected successfully."
-                    : "Coordinates selected. Please enter the address manually."
-            );
-        } catch (error) {
-            if (currentRequest !== requestIdRef.current) return;
-
-            setLocationMessage("");
-            setLocationError(
-                "Coordinates saved, but address could not be found. Please enter it manually."
-            );
+        if (!response.ok) {
+            throw new Error("Address lookup failed.");
         }
-    };
+
+        const data = await response.json();
+
+        if (currentRequest !== requestIdRef.current) return;
+
+        const address = data.address || {};
+
+        const city =
+            address.city ||
+            address.town ||
+            address.village ||
+            address.municipality ||
+            address.county ||
+            "";
+
+        const state = address.state || "";
+
+        const location =
+            address.neighbourhood ||
+            address.suburb ||
+            address.road ||
+            address.hamlet ||
+            address.residential ||
+            data.name ||
+            "";
+
+        updateFormFields({
+            latitude: formattedLatitude,
+            longitude: formattedLongitude,
+            location,
+            city,
+            state
+        });
+
+        setLocationMessage(
+            location || city
+                ? "Location selected successfully."
+                : "Coordinates selected. Please enter the address manually."
+        );
+
+    } catch (error) {
+        if (currentRequest !== requestIdRef.current) return;
+
+        setLocationMessage("");
+        setLocationError(
+            "Coordinates saved, but address could not be found. Please enter it manually."
+        );
+    }
+};
 
     // =========================================
     // SELECT MAP LOCATION
@@ -434,13 +438,27 @@ const ReportForm = ({
     // FORM SUBMIT
     // =========================================
 
-    const handleSubmit = (event) => {
-        event.preventDefault();
+   const handleSubmit = (event) => {
+    event.preventDefault();
 
-        if (!form.category) return;
+    if (!form.category) return;
 
-        onSubmit(form, files);
+    const payload = {
+        ...form,
+
+        latitude:
+            form.latitude !== ""
+                ? Number(form.latitude).toFixed(8)
+                : "",
+
+        longitude:
+            form.longitude !== ""
+                ? Number(form.longitude).toFixed(8)
+                : ""
     };
+
+    onSubmit(payload, files);
+};
 
     // =========================================
     // RENDER

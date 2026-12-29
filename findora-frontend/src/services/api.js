@@ -1,10 +1,8 @@
+
 import axios from "axios";
 
 const API = axios.create({
     baseURL: process.env.REACT_APP_API_BASE_URL,
-    headers: {
-        "Content-Type": "application/json",
-    },
 });
 
 // Request Interceptor
@@ -14,6 +12,14 @@ API.interceptors.request.use(
 
         if (accessToken) {
             config.headers.Authorization = `Bearer ${accessToken}`;
+        }
+
+        // FormData ke liye browser ko Content-Type set karne do.
+        if (config.data instanceof FormData) {
+            delete config.headers["Content-Type"];
+            delete config.headers["content-type"];
+        } else {
+            config.headers["Content-Type"] = "application/json";
         }
 
         return config;
@@ -44,7 +50,8 @@ API.interceptors.response.use(
                         { refresh: refreshToken }
                     );
 
-                    const newAccessToken = response.data.data?.access || response.data.access;
+                    const newAccessToken =
+                        response.data.data?.access || response.data.access;
 
                     if (!newAccessToken) {
                         throw new Error("Access token not received.");
@@ -52,7 +59,8 @@ API.interceptors.response.use(
 
                     localStorage.setItem("access_token", newAccessToken);
 
-                    originalRequest.headers.Authorization = `Bearer ${newAccessToken}`;
+                    originalRequest.headers.Authorization =
+                        `Bearer ${newAccessToken}`;
 
                     return API(originalRequest);
                 } catch (refreshError) {

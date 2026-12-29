@@ -2,7 +2,6 @@
 from rest_framework import serializers
 
 from .models import Report, ReportImage
-from categories.models import Category
 from common.media_utils import validate_uploaded_image
 
 
@@ -33,6 +32,20 @@ class ReportImageSerializer(serializers.ModelSerializer):
 class ReportSerializer(serializers.ModelSerializer):
 
     images = ReportImageSerializer(many=True, read_only=True)
+
+    latitude = serializers.DecimalField(
+        max_digits=11,
+        decimal_places=8,
+        required=False,
+        allow_null=True
+    )
+
+    longitude = serializers.DecimalField(
+        max_digits=11,
+        decimal_places=8,
+        required=False,
+        allow_null=True
+    )
 
     category_name = serializers.CharField(
         source="category.name",

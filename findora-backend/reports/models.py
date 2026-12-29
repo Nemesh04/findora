@@ -47,17 +47,17 @@ class Report(models.Model):
     state = models.CharField(max_length=100, blank=True)
 
     latitude = models.DecimalField(
-        max_digits=9,
-        decimal_places=6,
-        null=True,
-        blank=True
+    max_digits=11,
+    decimal_places=8,
+    null=True,
+    blank=True
     )
 
     longitude = models.DecimalField(
-        max_digits=9,
-        decimal_places=6,
-        null=True,
-        blank=True
+    max_digits=11,
+    decimal_places=8,
+    null=True,
+    blank=True
     )
 
     status = models.CharField(
